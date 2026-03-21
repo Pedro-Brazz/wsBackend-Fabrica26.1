@@ -14,24 +14,23 @@ Uma aplicação de Pokédex moderna que consome a [PokeAPI](https://pokeapi.co/)
 🚀 Guia de Instalação Passo a Passo
 
 ## 📋 Pré-requisitos
-
-1. * Docker Desktop instalado e em execução (aberto).
+* Docker Desktop instalado e em execução (aberto).
 * Git instalado para clonar o repositório.
 
 ⚠️ Importante: Certifique-se de que o ícone do Docker está visível na sua barra de tarefas antes de prosseguir com os comandos abaixo.
 
-2. Clonagem e Configuração
+1. Clonagem e Configuração
 Abra seu terminal e execute os comandos abaixo:
 git clone https://github.com/Pedro-Brazz/wsBackend-Fabrica26.1
 
 
-4. Inicialização com Docker
+2. Inicialização com Docker
 Este passo irá baixar as imagens e subir os serviços de Web e Banco de Dados:
 
 Bash
 docker-compose up -d --build
 
-4. Preparação do Ambiente (Executar apenas na primeira vez)
+3. Preparação do Ambiente (Executar apenas na primeira vez)
 Com os containers rodando, precisamos preparar o banco e os arquivos de estilo:
 
 Bash
