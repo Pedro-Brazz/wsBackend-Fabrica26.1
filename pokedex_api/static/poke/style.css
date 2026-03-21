@@ -1,59 +1,244 @@
-/* statics/poke/styles.css */
-
+/* Configurações Gerais */
 body {
-    background-color: #efefef;
+    background-color: #f0f2f5;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    padding: 40px;
-}
-
-h1 {
-    text-align: center;
+    margin: 0;
+    padding: 0;
     color: #333;
 }
 
-ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 20px;
-    list-style: none;
-    padding: 0;
-}
-
-li {
-    background: white;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+header {
+    background: #3b4cca;
+    color: white;
+    padding: 20px 0;
     text-align: center;
-    border-top: 8px solid #cc0000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
 }
 
-li b {
+h1 { margin: 0; font-size: 2rem; }
+
+/* Botão de Adicionar */
+.btn-add {
+    display: inline-block;
+    background-color: #4caf50;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    margin: 0 0 30px 20px;
+    transition: background 0.3s;
+}
+
+.btn-add:hover { background-color: #45a049; }
+
+/* Container da Grid */
+.pokedex-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 0 20px 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* O Card do Pokémon */
+.pokemon-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+}
+
+/* Área da Imagem */
+.pokemon-image {
+    background-color: #f8f9fa;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.pokemon-image img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Informações do Pokémon */
+.pokemon-info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.pokemon-id {
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: bold;
     display: block;
-    font-size: 1.2em;
-    text-transform: capitalize;
-    margin-bottom: 10px;
+}
+
+.pokemon-info h3 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+    color: #2d2d2d;
 }
 
 .type-badge {
-    background: #444;
-    color: white;
-    padding: 3px 10px;
-    border-radius: 10px;
-    font-size: 0.8em;
-}
-
-a {
-    color: #007bff;
-    text-decoration: none;
-    font-size: 0.9em;
-}
-
-.btn-add {
     display: inline-block;
-    background: #cc0000;
+    background: #555;
     color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.level {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Ações (Editar/Soltar) */
+.pokemon-actions {
+    display: flex;
+    border-top: 1px solid #eee;
+}
+
+.pokemon-actions a {
+    flex: 1;
+    padding: 15px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-edit {
+    color: #3b4cca;
+    text-align: center;
+}
+
+.btn-edit:hover { background-color: #f0f4ff; }
+
+.btn-delete {
+    color: #ff1f1f;
+    text-align: center;
+    border-left: 1px solid #eee;
+}
+
+.btn-delete:hover { background-color: #fff0f0; }
+
+/* Mensagem Vazia */
+.empty-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    color: #888;
+    font-style: italic;
+}
+
+/* Estilização do Formulário */
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.form-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+.form-card h2 {
+    color: #3b4cca;
+    margin-top: 0;
+    text-align: center;
+}
+
+.form-instruction {
+    font-size: 0.9rem;
+    color: #666;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Estilo para os campos gerados pelo Django */
+.django-form p {
     margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.django-form label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.django-form input, .django-form select {
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.django-form input:focus {
+    border-color: #3b4cca;
+    outline: none;
+}
+
+/* Botões do Formulário */
+.form-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-save {
+    background-color: #ff1f1f;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-save:hover {
+    background-color: #cc0000;
+}
+
+.btn-back {
+    text-align: center;
+    text-decoration: none;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.btn-back:hover {
+    text-decoration: underline;
 }
