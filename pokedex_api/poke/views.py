@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Pokemon
 from .forms import PokemonForm
+import requests
 
 def pokemon_list(request):
     #Lista todos os pokémons cadastrados.
@@ -30,4 +31,20 @@ def pokemon_delete(request, id):
     pokemon.delete()
     return redirect('pokemon_list')
 
+def buscar_pokemon(nome):
+    #Busca um Pokémon na PokeAPI pelo nome.
+    #Retorna:
+        #dict: nome e tipo do Pokémon se encontrado
+        #None: caso o Pokémon não exista ou erro na requisição
+    url = f"https://pokeapi.co/api/v2/pokemon/{nome}"
+    response = requests.get(url)
+
+    if response.status_code == 200:
+        data = response.json()
+        return {
+            'name': data['name'],
+            'type': data['types'][0]['type']['name']
+        }
+
+    return None
 # Create your views here.
