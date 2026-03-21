@@ -13,7 +13,7 @@ Uma aplicação de Pokédex moderna que consome a [PokeAPI](https://pokeapi.co/)
 
 🚀 Guia de Instalação Passo a Passo
 
-## 📋 Pré-requisitos
+# 📋 Pré-requisitos
 * Docker Desktop instalado e em execução (aberto).
 * Git instalado para clonar o repositório.
 
@@ -65,6 +65,18 @@ docker-compose exec db psql -U admin -d pokedex_db
 # \dt : Lista tabelas.
 
 # SELECT * FROM poke_pokemon; : Consulta pokémons salvos.
+
+# 🔗 Endpoints da Aplicação
+
+| Funcionalidade          | Rota (URL)                    | Método | Descrição                                      |
+|:------------------------|:------------------------------|:-------|:-----------------------------------------------|
+| **Lista de Pokémons** | `/`                           | `GET`  | Visualiza todos os Pokémons capturados (Cards).|
+| **Capturar Pokémon** | `/create/`                    | `GET`  | Abre o formulário de cadastro.                 |
+| **Salvar no Banco** | `/create/`                    | `POST` | Envia os dados e busca imagem na PokeAPI.      |
+| **Editar Pokémon** | `/update/<int:id>/`           | `GET`  | Abre o formulário de edição do Pokémon.        |
+| **Atualizar Dados** | `/update/<int:id>/`           | `POST` | Salva as alterações feitas no Pokémon.         |
+| **Soltar Pokémon** | `/delete/<int:id>/`           | `POST` | Remove o Pokémon permanentemente do banco.     |
+| **Painel de Controle** | `/admin/`                     | `GET`  | Interface do Django para gestão avançada.      |
 
 * Imagens do Projeto
 ![Home](./pokedex.png)
