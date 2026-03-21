@@ -1,24 +1,29 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<link rel="stylesheet" href="{% static 'poke/style.css' %}">
 </head>
 <body>
-    <h1>Lista de Pokemons</h1>
 
-    <a href="{% url 'pokemon_create' %}">Adicionar Pokemons</a>
-    
-    <ul>
-        {% for pokemon in pokemons %}
-        <li>
-            {{ pokemon.name }} ({{ pokemon.type }}) - Lvl {{ pokemon.level }}
+<h1>Lista de Pokémons</h1>
 
-            <a href="{% url 'pokemon_update' pokemon.id %}">Editar</a>
-            <a href="{% url 'pokemon_delete' pokemon.id %}">Deletar</a>
-        </li>
-        {% endfor %}
-    </ul>
+<a href="{% url 'pokemon_create' %}">Adicionar Pokémon</a>
+
+{% for pokemon in pokemons %}
+    <li>
+        {% if pokemon.image_url %}
+            <img src="{{ pokemon.image_url }}" alt="{{ pokemon.name }}" style="width: 100px;">
+        {% endif %}
+        
+        <b>{{ pokemon.name }}</b> 
+        <span class="type-badge">{{ pokemon.type }}</span> - Lvl {{ pokemon.level }}
+
+        <a href="{% url 'pokemon_update' pokemon.id %}">Editar</a>
+        <a href="{% url 'pokemon_delete' pokemon.id %}">Deletar</a>
+    </li>
+{% endfor %}
+
 </body>
 </html>
