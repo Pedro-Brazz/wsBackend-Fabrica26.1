@@ -1,0 +1,59 @@
+/* statics/poke/styles.css */
+
+body {
+    background-color: #efefef;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    border-top: 8px solid #cc0000;
+}
+
+li b {
+    display: block;
+    font-size: 1.2em;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+.type-badge {
+    background: #444;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 0.8em;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.btn-add {
+    display: inline-block;
+    background: #cc0000;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
