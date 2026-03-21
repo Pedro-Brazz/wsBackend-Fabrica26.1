@@ -1,29 +1,47 @@
 {% load static %}
-
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
-<link rel="stylesheet" href="{% static 'poke/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'poke/style.css' %}">
+    <title>Minha Pokédex</title>
 </head>
 <body>
+    <header>
+        <h1>Minha Pokédex</h1>
+        </header>
 
-<h1>Lista de Pokémons</h1>
+    <main>
+        <a href="{% url 'pokemon_create' %}" class="btn-add">Adicionar Novo Pokémon</a>
 
-<a href="{% url 'pokemon_create' %}">Adicionar Pokémon</a>
+        <div class="pokedex-container">
+            {% for pokemon in pokemons %}
+                <div class="pokemon-card">
+                    <div class="pokemon-image">
+                        {% if pokemon.image_url %}
+                            <img src="{{ pokemon.image_url }}" alt="{{ pokemon.name }}">
+                        {% else %}
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokeball">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="pokemon-info">
+                        <span class="pokemon-id">#{{ pokemon.id }}</span>
+                        <h3>{{ pokemon.name|capfirst }}</h3>
+                        <span class="type-badge">{{ pokemon.type }}</span>
+                        <p class="level">Nível: <strong>{{ pokemon.level }}</strong></p>
+                    </div>
 
-{% for pokemon in pokemons %}
-    <li>
-        {% if pokemon.image_url %}
-            <img src="{{ pokemon.image_url }}" alt="{{ pokemon.name }}" style="width: 100px;">
-        {% endif %}
-        
-        <b>{{ pokemon.name }}</b> 
-        <span class="type-badge">{{ pokemon.type }}</span> - Lvl {{ pokemon.level }}
-
-        <a href="{% url 'pokemon_update' pokemon.id %}">Editar</a>
-        <a href="{% url 'pokemon_delete' pokemon.id %}">Deletar</a>
-    </li>
-{% endfor %}
-
+                    <div class="pokemon-actions">
+                        <a href="{% url 'pokemon_update' pokemon.id %}" class="btn-edit">Editar</a>
+                        <a href="{% url 'pokemon_delete' pokemon.id %}" class="btn-delete">Soltar</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-msg">Sua jornada começa aqui. Capture seu primeiro Pokémon!</p>
+            {% endfor %}
+        </div>
+        </main>
 </body>
 </html>
