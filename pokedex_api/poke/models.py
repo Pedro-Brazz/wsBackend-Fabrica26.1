@@ -1,12 +1,14 @@
 from django.db import models
 
 class Trainer(models.Model):
+    #Representa um treinador de Pokémon.
     name = models.CharField(max_length=100)
     
     def __str__(self):
         return self.name
 
 class Pokemon(models.Model):
+    #Representa um Pokémon associado a um treinador.
     name = models.CharField(max_length=100)
     type = models.CharField(max_length=100)
     level = models.IntegerField(default=1)
