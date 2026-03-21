@@ -115,4 +115,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
+import os
+
 STATIC_URL = 'static/'
+
+# Diz ao Django para procurar a pasta 'static' na raiz (onde está o manage.py)
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]

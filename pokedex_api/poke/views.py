@@ -4,20 +4,30 @@ from .forms import PokemonForm
 import requests
 
 def pokemon_list(request):
-    #Lista todos os pokémons cadastrados.
+    # Lista todos os pokémons cadastrados no banco.
     pokemons = Pokemon.objects.all()
     return render(request, 'poke/pokemon_list.html', {'pokemons': pokemons})
 
 def pokemon_create(request):
-    #Cria um novo pokémon.
     form = PokemonForm(request.POST or None)
-    if form.is_valid():
-        form.save()
-        return redirect('pokemon_list')
+
+    if request.method == 'POST' and form.is_valid():
+        name_digitado = form.cleaned_data['name']
+        dados_api = buscar_pokemon(name_digitado)
+
+        if dados_api:
+            pokemon = form.save(commit=False)
+            pokemon.name = dados_api['name']
+            pokemon.type = dados_api['type']
+            pokemon.image_url = dados_api['sprite'] # SALVA O LINK DA IMAGEM AQUI
+            pokemon.save()
+            return redirect('pokemon_list')
+        else:
+            form.add_error('name', 'Pokémon não encontrado na PokeAPI!')
+
     return render(request, 'poke/pokemon_form.html', {'form': form})
 
 def pokemon_update(request, id):
-    #Atualiza um pokémon existente.
     pokemon = get_object_or_404(Pokemon, id=id)
     form = PokemonForm(request.POST or None, instance=pokemon)
     if form.is_valid():
@@ -26,25 +36,24 @@ def pokemon_update(request, id):
     return render(request, 'poke/pokemon_form.html', {'form': form})
 
 def pokemon_delete(request, id):
-    #Remove um pokémon do banco.
     pokemon = get_object_or_404(Pokemon, id=id)
     pokemon.delete()
     return redirect('pokemon_list')
 
-def buscar_pokemon(nome):
-    #Busca um Pokémon na PokeAPI pelo nome.
-    #Retorna:
-        #dict: nome e tipo do Pokémon se encontrado
-        #None: caso o Pokémon não exista ou erro na requisição
-    url = f"https://pokeapi.co/api/v2/pokemon/{nome}"
-    response = requests.get(url)
-
-    if response.status_code == 200:
-        data = response.json()
-        return {
-            'name': data['name'],
-            'type': data['types'][0]['type']['name']
-        }
-
+def buscar_pokemon(name):
+    url = f"https://pokeapi.co/api/v2/pokemon/{name.lower().strip()}"
+    try:
+        response = requests.get(url, timeout=5)
+        if response.status_code == 200:
+            data = response.json()
+            return {
+                'name': data['name'],
+                'type': data['types'][0]['type']['name'],
+                'sprite': data['sprites']['front_default'],
+            }
+    except Exception as e:
+        print(f"Erro na API: {e}")
+        return None
     return None
+
 # Create your views here.
