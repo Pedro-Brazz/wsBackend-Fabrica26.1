@@ -13,8 +13,9 @@ Uma aplicação de Pokédex moderna que consome a [PokeAPI](https://pokeapi.co/)
 
 🚀 Guia de Instalação Passo a Passo
 
-## 1.📋 Pré-requisitos
-* Docker Desktop instalado e em execução (aberto).
+## 📋 Pré-requisitos
+
+1. * Docker Desktop instalado e em execução (aberto).
 * Git instalado para clonar o repositório.
 
 ⚠️ Importante: Certifique-se de que o ícone do Docker está visível na sua barra de tarefas antes de prosseguir com os comandos abaixo.
