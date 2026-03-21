@@ -18,6 +18,4 @@ class Pokemon(models.Model):
     def __str__(self):
         return f"{self.name} (Lvl {self.level})"
 
-    def __str__(self):
-        return f"{self.name} (Lvl {self.level})"
 # Create your models here.
