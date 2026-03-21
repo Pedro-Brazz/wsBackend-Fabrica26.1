@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+{% load static %}
+    <link rel="stylesheet" href="{% static 'poke/style.css' %}">
+    <title>Pokédex</title>
 </head>
 <body>
     <h1>Formulário</h1>
     <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Salvar</button>
-    </form>
+    {% csrf_token %} 
+    {{ form.as_p }}
+    <button type="submit">Salvar Pokémon</button>
+</form>
 
     <a href="{% url 'pokemon_list' %}">Voltar</a>
 </body>
