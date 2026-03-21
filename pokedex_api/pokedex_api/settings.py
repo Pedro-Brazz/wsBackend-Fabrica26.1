@@ -73,10 +73,16 @@ WSGI_APPLICATION = 'pokedex_api.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+import os
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('DB_NAME', 'pokedex_db'),
+        'USER': os.environ.get('DB_USER', 'admin'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', '123'),
+        'HOST': os.environ.get('DB_HOST', 'db'),
+        'PORT': os.environ.get('DB_PORT', '5432'),
     }
 }
 
@@ -119,7 +125,14 @@ import os
 
 STATIC_URL = 'static/'
 
+# Onde o Django VAI GUARDAR os arquivos quando rodar o collectstatic
+# BASE_DIR / 'staticfiles' cria uma pasta chamada staticfiles na raiz do projeto
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 # Diz ao Django para procurar a pasta 'static' na raiz (onde está o manage.py)
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/accounts/login/'

@@ -2,12 +2,15 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Pokemon
 from .forms import PokemonForm
 import requests
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def pokemon_list(request):
     # Lista todos os pokémons cadastrados no banco.
     pokemons = Pokemon.objects.all()
     return render(request, 'poke/pokemon_list.html', {'pokemons': pokemons})
 
+@login_required
 def pokemon_create(request):
     form = PokemonForm(request.POST or None)
 
@@ -27,6 +30,7 @@ def pokemon_create(request):
 
     return render(request, 'poke/pokemon_form.html', {'form': form})
 
+@login_required
 def pokemon_update(request, id):
     pokemon = get_object_or_404(Pokemon, id=id)
     form = PokemonForm(request.POST or None, instance=pokemon)
@@ -35,6 +39,7 @@ def pokemon_update(request, id):
         return redirect('pokemon_list')
     return render(request, 'poke/pokemon_form.html', {'form': form})
 
+@login_required
 def pokemon_delete(request, id):
     pokemon = get_object_or_404(Pokemon, id=id)
     pokemon.delete()
