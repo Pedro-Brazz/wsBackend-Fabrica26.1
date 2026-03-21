@@ -1,1 +1,70 @@
-# wsBackend-Fabrica26.1
+# 🚀 Pokédex Django + Docker
+
+Uma aplicação de Pokédex moderna que consome a [PokeAPI](https://pokeapi.co/) para buscar imagens e tipos automaticamente, rodando totalmente em containers Docker.
+
+## 🛠️ Tecnologias Utilizadas
+* **Python / Django**: Backend e lógica.
+* **PostgreSQL**: Banco de dados relacional.
+* **Docker / Docker-Compose**: Virtualização do ambiente.
+* **HTML5 / CSS3**: Layout responsivo com Grid e Cards.
+* **PokeAPI**: Integração para dados de Pokémons.
+
+---
+
+🚀 Guia de Instalação Passo a Passo
+
+1. Requisitos Prévios
+Docker Desktop instalado.
+Git instalado.
+
+2. Clonagem e Configuração
+Abra seu terminal e execute os comandos abaixo:
+git clone https://github.com/Pedro-Brazz/wsBackend-Fabrica26.1
+
+
+4. Inicialização com Docker
+Este passo irá baixar as imagens e subir os serviços de Web e Banco de Dados:
+
+Bash
+docker-compose up -d --build
+
+4. Preparação do Ambiente (Executar apenas na primeira vez)
+Com os containers rodando, precisamos preparar o banco e os arquivos de estilo:
+
+Bash
+
+# 1. Gera os arquivos de migração (Caso não existam no repo)
+docker-compose exec web python manage.py makemigrations poke
+
+# 2. Cria as tabelas no Postgres
+docker-compose exec web python manage.py migrate
+* Nota: Se o comando migrate der erro de conexão, aguarde 10 segundos para o banco de dados inicializar e tente novamente.
+
+# 3. Cria seu usuário de acesso (Admin)
+docker-compose exec web python manage.py createsuperuser
+
+# 4. Coleta os arquivos CSS para a pasta estática
+docker-compose exec web python manage.py collectstatic --noinput
+
+
+
+---
+
+🗄️ Acesso ao Banco de Dados
+Interface Visual (Django Admin)
+Acesse http://localhost:8000/admin e utilize as credenciais criadas no passo anterior. É a forma mais segura de gerenciar Trainers e Pokemons.
+
+Linha de Comando (PSQL)
+Se desejar acessar o terminal do banco de dados diretamente:
+
+Bash
+docker-compose exec db psql -U admin -d pokedex_db
+
+# \dt : Lista tabelas.
+
+# SELECT * FROM poke_pokemon; : Consulta pokémons salvos.
+
+* Imagens do Projeto
+![Home](./pokedex.png)
+![Centro de captura](./pokedex1.png)
+![Pokedex](./pokedex2.png)
