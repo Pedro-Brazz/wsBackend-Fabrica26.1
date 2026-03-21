@@ -9,4 +9,4 @@ class TrainerForm(forms.ModelForm):
 class PokemonForm(forms.ModelForm):
     class Meta:
         model = Pokemon
-        fields = ['name', 'type', 'level', 'trainer']
+        fields = ['name', 'level', 'trainer']
